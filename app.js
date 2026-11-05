@@ -17,7 +17,8 @@ const User = require("./models/User"); //pass
 const dotenv=require('dotenv').config()//{ path=''} config ke andar agar kisi aur folder mein hai toh
 
 mongoose.set("strictQuery", true);
-let url='mongodb+srv://akshinsaxena31:akshin2004@cluster0.rgvdmj0.mongodb.net/shopretryWrites=true&w=majority'
+// connection string comes from .env (see .env.example); falls back to a local MongoDB
+let url = process.env.MONGO_URL || "mongodb://127.0.0.1:27017/shopping-cart";
 mongoose
   .connect(url)
   .then(() => {
@@ -79,6 +80,7 @@ app.use(cartRoutes);
 app.use(productApi);
 
 
-app.listen(process.env.PORT, () => {
-  console.log(`server connected at port : ${process.env.PORT}`);
+const PORT = process.env.PORT || 8080;
+app.listen(PORT, () => {
+  console.log(`server connected at port : ${PORT}`);
 });
